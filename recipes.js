@@ -11,7 +11,7 @@ const CHEFS = {
 };
 const RAM = 'https://www.gordonramsay.com/gr/recipes/', RAR = 'https://www.gordonramsayrestaurants.com/recipes/', JO = 'https://www.jamieoliver.com/recipes/', PF = 'https://fresh.iprima.cz/';
 const AISLE = { m: 'Maso a ryby', z: 'Ovoce a zelenina', l: 'Chlazené', o: 'Ostatní', d: 'Nejspíš máš doma' };
-const RG = ['Kuře', 'Maso', 'Ryby', 'Brambory a zelenina', 'Bez masa', 'Sladké', 'Fitness'];
+const RG = ['Kuře', 'Maso', 'Ryby', 'Brambory a zelenina', 'Bez masa', 'Sladké', 'Fitness', 'Grilovaná zelenina'];
 
 const REC = [
   // ---------- Fitness: jednoduché, celé ve fritéze. kc a pr = přibližné kcal a gramy bílkovin na porci ----------
@@ -75,6 +75,28 @@ const REC = [
     ing: 'z:banán=1 ks;l:vejce=2 ks;l:polotučný tvaroh=200 g;l:polotučné mléko=100 ml;o:ovesné vločky=100 g;o:prášek do pečiva=0,5 lžičky;d:skořice=1 lžička',
     prep: ['Rozmačkej banán|Vmíchej vejce, tvaroh, mléko, vločky, prášek a skořici.', 'Nalij těsto do menší formy|Vymaž ji trochou oleje.'],
     st: [{ f: 'BAKE', T: 165, m: 23, form: 1, put: 'Vlož formu' }], fin: ['Zkus střed špejlí|Když je mokrý, přidej 3 minuty.', 'Nech to 5 minut vychladnout'] },
+
+  // ---------- Grilovaná zelenina ----------
+  { id: 'g-mix', n: 'Grilovaná zelenina', c: 'C', g: 7, k: ['zelenina', 'cuketa', 'paprika', 'zampiony', 'cibule'], serv: 2, max: 2, min: 30, veg: 1, note: 'Hodí se k masu, rybě i jen tak s pečivem.',
+    ing: 'z:cuketa=1 ks;z:paprika=2 ks;z:červená cibule=1 ks;z:žampiony=150 g;z:česnek=1 stroužek;d:olivový olej=1,5 lžíce;d:oregano=1 lžička;d:balzamikový ocet=1 lžíce;d:sůl;d:pepř',
+    prep: ['Nakrájej zeleninu|Cuketu na kolečka 1,5 cm, papriku na kusy 3 cm, cibuli na klínky, žampiony na půlky.', 'Promíchej ji s olejem a oreganem|Nesol ji, pustila by vodu. Cuketu a žampiony nech zvlášť.'],
+    st: [{ f: 'GRILL', T: 220, m: 12, put: 'Vlož papriku a cibuli', ev: [[8, 'přidej cuketu a žampiony'], [4, 'protřepej koš']] }],
+    fin: ['Dochuť zeleninu|Osol ji, opepři a promíchej s balzamikem a prolisovaným česnekem.'] },
+  { id: 'g-lilek', n: 'Grilovaný lilek s česnekovým jogurtem', c: 'C', g: 7, k: ['lilek'], serv: 2, max: 2, min: 35, veg: 1,
+    ing: 'z:lilek=1 ks;z:česnek=0,5 stroužku;z:citron=0,5 ks;z:petržel=1 hrst;l:řecký jogurt=150 g;d:uzená paprika=0,5 lžičky;d:olivový olej=2 lžíce;d:sůl',
+    prep: ['Nakrájej lilek na kolečka 1,5 cm|Potři je z obou stran olejem s uzenou paprikou.', 'Smíchej jogurt s česnekem, citronem a solí'],
+    st: [{ f: 'AIRFRY', T: 205, m: 14, put: 'Vlož lilek, ať se kolečka co nejmíň překrývají', ev: [[7, 'otoč lilek']] }],
+    fin: ['Zkus lilek propíchnout|Má být úplně měkký. Když není, přidej 3 minuty.', 'Osol lilek a podávej|Dej ho na jogurt a posyp petrželkou.'] },
+  { id: 'g-spizy', n: 'Zeleninové špízy s halloumi', c: 'C', g: 7, k: ['halloumi', 'cuketa', 'paprika', 'rajcata'], serv: 2, max: 2, min: 45, veg: 1,
+    ing: 'z:cuketa=1 ks;z:paprika=1 ks;z:cherry rajčata=150 g;z:citron=0,5 ks;l:halloumi=200 g;o:krátké špejle=6 ks;d:oregano=1 lžička;d:olivový olej=1 lžíce;d:pepř',
+    prep: ['Namoč špejle do vody|Na půl hodiny a zkrať je, ať se vejdou do koše.', 'Nakrájej zeleninu a sýr|Na kusy asi 2,5 cm. Sýr osuš.', 'Napíchej špízy|Potři je olejem s oreganem. Nesol je, halloumi je slané dost.'],
+    st: [{ f: 'AIRFRY', T: 200, m: 10, put: 'Vlož špízy vedle sebe', ev: [[5, 'otoč špízy']] }],
+    fin: ['Zakápni citronem a hned jez|Halloumi po vychladnutí ztuhne.'] },
+  { id: 'g-kukurice', n: 'Grilovaná kukuřice s limetkovým máslem', c: 'C', g: 7, k: ['kukurice'], serv: 2, max: 4, min: 20, veg: 1,
+    ing: 'z:kukuřičné klasy=2 ks;z:limetka=0,5 ks;l:máslo=30 g;d:uzená paprika=0,5 lžičky;d:sůl',
+    prep: ['Oloupej klasy|Když se nevejdou do koše, rozlom je na půl.', 'Rozpusť máslo|Přidej papriku a šťávu z limetky. Půlkou másla klasy potři.'],
+    st: [{ f: 'AIRFRY', T: 195, m: 12, put: 'Vlož klasy', ev: [[6, 'otoč klasy']] }],
+    fin: ['Potři klasy zbytkem másla a osol'] },
 
   // ---------- Gordon Ramsay ----------
   { id: 'r-teriyaki', n: 'Losos teriyaki', c: 'R', url: RAM + 'teriyaki-salmon/', g: 2, k: ['losos'], serv: 2, max: 3, min: 40, safe: 63,
