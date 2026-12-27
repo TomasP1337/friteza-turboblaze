@@ -55,7 +55,8 @@ const over = det => L.map((s, i) => {
   const d = det && !s.press && !s.ev ? s.d.join(' ') : '';
   return `<li><button data-s="${k}" class="${s.press || s.ev ? 'm' : ''}">${esc(h)}${d ? `<small style="display:block">${esc(d)}</small>` : ''}</button></li>`;
 }).join('');
-const recRow = r => `<button class="row" data-r="${r.id}"><b>${r.n}<small>${CHEFS[r.c].by}</small></b><span>${dur(r.min)}</span></button>`;
+const mac = r => `asi ${r.pr}\u00a0g bílkovin, ${r.kc}\u00a0kcal`;
+const recRow = r => `<button class="row" data-r="${r.id}"><b>${r.n}<small>${r.kc ? mac(r) : CHEFS[r.c].by}</small></b><span>${dur(r.min)}</span></button>`;
 const ckRow = (attr, on, n, am) => `<button class="ck" role="checkbox" aria-checked="${on}" ${attr}><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i><span>${esc(n)}</span><em>${am}</em></button>`;
 const save = () => store.set('session', open ? { S: { ...S }, step, timer, at: Date.now() } : null);
 
@@ -86,7 +87,7 @@ function start(items, text, people) {
 function drawRecent(items = []) {
   const m = items.length ? matchRec(items).slice(0, 4) : [], r = store.get('recent', []).slice(0, 3);
   // bez zadání: poslední jídla a tři recepty, které se každý den střídají
-  const day = Math.floor(Date.now() / 864e5) * 3, tips = [0, 1, 2].map(i => REC[(day + i * 13) % REC.length]);
+  const day = Math.floor(Date.now() / 864e5) * 3, fit = REC.filter(r => r.kc), rest = REC.filter(r => !r.kc), tips = [fit[day / 3 % fit.length], rest[day % rest.length], rest[(day + 13) % rest.length]];
   $('recent').innerHTML = m.length ? '<h2>Celé recepty k tomu</h2>' + m.map(recRow).join('') : items.length ? '' :
     `<h2>Dneska třeba</h2>${tips.map(recRow).join('')}` + (r.length ? `<h2 style="margin-top:34px">Naposledy</h2>` + r.map(x => { const p = parse(x); if (!p.items.length) return ''; const g = plan(withAdj(p.items), p.people || S.people); return `<button class="row" data-t="${esc(x)}"><b>${esc(x)}</b><span>${dur(g.minutes)}</span></button>`; }).join('') : '');
 }
@@ -105,7 +106,7 @@ function goTab(t) {
 }
 function drawRecs() {
   $('chefs').innerHTML = [['', 'Všechno'], ...Object.entries(CHEFS).map(([k, c]) => [k, c.n])].map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === chef}">${n}</button>`).join('');
-  $('recs').innerHTML = RG.map((g, i) => { const a = REC.filter(r => r.g === i && (!chef || r.c === chef)); return a.length ? `<h2 style="margin-top:26px">${g}</h2>${a.map(recRow).join('')}` : ''; }).join('');
+  $('recs').innerHTML = [6, 0, 1, 2, 3, 4, 5].map(i => { const g = RG[i], a = REC.filter(r => r.g === i && (!chef || r.c === chef)); return a.length ? `<h2 style="margin-top:26px">${g}</h2>${i === 6 ? '<small>Pár surovin, všechno se peče ve fritéze. Hodnoty jsou na porci.</small>' : ''}${a.map(recRow).join('')}` : ''; }).join('');
 }
 
 /* ---------- nákup ---------- */
@@ -141,7 +142,7 @@ function openRec(id) {
 function renderRec() {
   const r = RBY[S.rec], c = CHEFS[r.c], I = ings(r, S.serv), T = Math.max(...r.st.map(s => s.T)), lo = Math.min(...r.st.map(s => s.T));
   const block = a => { const l = I.map((x, i) => [x, i]).filter(([x]) => a.includes(x.a)); return l.map(([x, i]) => ckRow(`data-o="${i}"`, !S.off[i], x.n, amount(x.q, x.u))).join(''); };
-  $('body').innerHTML = `<div class="in"><h1>${r.n}</h1><p class="lead">${r.url ? `${cap(c.by)}, upraveno pro fritézu` : cap(c.by)}</p>
+  $('body').innerHTML = `<div class="in"><h1>${r.n}</h1><p class="lead">${r.url ? `${cap(c.by)}, upraveno pro fritézu` : cap(c.by)}${r.kc ? `<br>Na porci ${mac(r)}` : ''}</p>
     <div class="key"><div><b>${dur(r.min)}</b><small>celkem</small></div><div><b>${dur(r.st.reduce((s, x) => s + x.m, 0))}</b><small>ve fritéze</small></div><div><b>${lo === T ? T : lo + '–' + T} °C</b><small>teplota</small></div></div>
     <div class="pair"><span>${r.fix ? 'Počet porcí' : 'Pro kolik porcí'}</span>${r.fix ? `<b>${r.serv}</b>` : '<div class="stp" id="ppl"></div>'}</div>
     <h2 style="margin-top:30px">Co koupit</h2><small>Zaškrtnuté se přidá do nákupu. Co máš, odškrtni.</small>
