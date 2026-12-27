@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Fritéza TurboBlaze</title>
-<meta name="claude:search" content="Kuchyňský pomocník pro horkovzdušnou fritézu Cosori TurboBlaze 6 l. Napíšeš, co chceš vařit, a ukáže krok za krokem, které tlačítko ťuknout, jakou teplotu a čas nastavit. Černý panel fritézy nahoře, postup pod ním. Air fryer cooking times, recipe helper.">
+<meta name="claude:search" content="Kuchyňský pomocník pro horkovzdušnou fritézu Cosori TurboBlaze 6 l. Napíšeš, co chceš vařit, a ukáže krok za krokem, které tlačítko ťuknout, jakou teplotu a čas nastavit. Recepty kuchařů s nákupním seznamem, návod na mytí keramického koše. Černý panel fritézy nahoře, postup pod ním. Air fryer cooking times, recipe helper.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -78,6 +78,40 @@ summary::after{content:"";width:9px;height:9px;border:solid var(--dim);border-wi
 details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 details p{color:var(--dim);padding-bottom:12px}details .go{margin:4px 0 14px}
 
+.np #panel{padding-bottom:0}.np #panel svg{display:none}
+#pages{position:absolute;inset:0}
+#pages .in{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+#tabs{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--bar);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+#tabs button{flex:1;max-width:150px;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.8125rem;font-weight:600;color:var(--dim);position:relative}
+#tabs svg,.ck svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#tabs [aria-current=page]{color:var(--hotink)}
+#tabs i{position:absolute;top:0;left:calc(50% + 7px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--hot);color:#000;font:700 .8125rem/19px inherit;font-style:normal;text-align:center;font-size:.8125rem;line-height:19px}
+.lead{color:var(--dim);margin-top:8px}
+.row b small{display:block;font-weight:400}
+.ck{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;text-align:left;border-bottom:1px solid var(--line)}
+.ck:last-child{border:0}
+.ck i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--dim);display:grid;place-items:center}
+.ck svg{width:16px;height:16px;stroke-width:3;opacity:0}
+.ck[aria-checked=true] i{background:var(--hot);border-color:var(--hot);color:#000}.ck[aria-checked=true] svg{opacity:1}
+.ck span{flex:1}.ck em{font-style:normal;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+#list .ck[aria-checked=true] span{text-decoration:line-through;color:var(--dim)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:14px;padding:3px;margin-top:16px}
+.seg button{min-height:44px;border-radius:11px;font-weight:600;font-size:.9375rem}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.add{display:flex;gap:8px;margin-top:16px}
+.add input{flex:1;font:inherit;color:inherit;background:var(--fill);border:0;border-radius:14px;min-height:48px;padding:0 16px}
+.add input::placeholder{color:var(--dim);opacity:1}
+.sec{min-height:48px;padding:0 16px;border-radius:14px;background:var(--fill);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#foot .sec{flex:1;min-height:54px;border-radius:16px}
+.how{counter-reset:n;margin-top:18px}
+.how li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;padding:12px 0;border-bottom:1px solid var(--line)}
+.how li:last-child{border:0}
+.how li::before{content:counter(n);font-weight:700;font-size:1.375rem;line-height:1.1;color:var(--hotink);grid-row:span 2}
+.how b,.how span{grid-column:2}.how span{color:var(--dim)}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:12px}.yn h3{font-size:1.0625rem;margin-bottom:4px}
+.yn li{list-style:none;padding:7px 0;line-height:1.3}
+a{color:var(--hotink)}
 #sheet{will-change:transform;visibility:hidden;border-radius:26px 26px 0 0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 #grab{touch-action:none;cursor:grab;padding:8px 20px 6px;display:flex;align-items:center;justify-content:space-between;position:relative}
 #grab::before{content:"";position:absolute;left:50%;top:8px;width:38px;height:5px;border-radius:3px;background:var(--line);transform:translateX(-50%)}
@@ -108,39 +142,73 @@ ol .m{font-weight:700}
 .src{margin-top:22px}.src small{display:block;margin-top:4px}
 @media(max-height:700px){#panel svg{max-width:330px}.now{font-size:1.75rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.b.tap .halo{opacity:.9}}
-@media(prefers-reduced-transparency:reduce){#foot{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){#foot,#tabs{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>
 </head>
 <body>
 <div id="app">
   <header id="panel" aria-label="Panel fritézy"></header>
   <div id="stage">
-    <main class="view" id="home"><div class="in">
-      <h1>Co dneska bude?</h1>
-      <div class="ask">
-        <textarea id="q" rows="2" maxlength="200" aria-label="Co chceš vařit" placeholder="Brambory a kuře naložené v jogurtu" enterkeyhint="go" autocomplete="off" autocapitalize="sentences"></textarea>
-        <div class="got" id="got" aria-live="polite"></div>
-      </div>
-      <button class="go" id="go" disabled>Ukázat postup</button>
-      <section id="recent"></section>
-      <section>
-        <h2>Vybrat ze seznamu</h2>
-        <div class="chips" id="cats"></div>
-        <div id="cat"></div>
-      </section>
-      <section>
-        <details id="oven"><summary>Přepočítat recept z trouby</summary>
-          <p>Zadej teplotu a čas z receptu na troubu.</p>
-          <div class="pair"><span>Teplota</span><div class="stp" id="ovC"></div><span>Čas</span><div class="stp" id="ovM"></div></div>
-          <button class="go" id="ovGo" style="margin-top:14px">Ukázat postup</button>
-        </details>
-        <details id="inst"><summary>Dát aplikaci na plochu telefonu</summary>
+    <div id="pages">
+      <main class="view" id="home"><div class="in">
+        <h1>Co dneska bude?</h1>
+        <div class="ask">
+          <textarea id="q" rows="2" maxlength="200" aria-label="Co chceš vařit" placeholder="Brambory a kuře naložené v jogurtu" enterkeyhint="go" autocomplete="off" autocapitalize="sentences"></textarea>
+          <div class="got" id="got" aria-live="polite"></div>
+        </div>
+        <button class="go" id="go" disabled>Nastavit fritézu</button>
+        <section id="recent"></section>
+        <section id="inst"><details><summary>Dát aplikaci na plochu telefonu</summary>
           <button class="go" id="instGo" hidden>Nainstalovat</button>
           <p>iPhone: otevři stránku v Safari, ťukni na Sdílet a vyber Přidat na plochu.</p>
           <p>Android: v Chrome otevři nabídku se třemi tečkami a vyber Přidat na plochu.</p>
-        </details>
-      </section>
-    </div></main>
+        </details></section>
+      </div></main>
+      <main class="view" id="recipes" hidden><div class="in">
+        <h1>Recepty</h1>
+        <div class="seg" id="seg"><button data-g="r" aria-pressed="true">Celé recepty</button><button data-g="t" aria-pressed="false">Jen teploty a časy</button></div>
+        <div id="gr"><div class="chips" id="chefs"></div><div id="recs"></div></div>
+        <div id="gt" hidden><div class="chips" id="cats"></div><div id="cat"></div>
+          <section><details id="oven"><summary>Přepočítat recept z trouby</summary>
+            <p>Zadej teplotu a čas z receptu na troubu.</p>
+            <div class="pair"><span>Teplota</span><div class="stp" id="ovC"></div><span>Čas</span><div class="stp" id="ovM"></div></div>
+            <button class="go" id="ovGo" style="margin-top:14px">Ukázat postup</button>
+          </details></section></div>
+      </div></main>
+      <main class="view" id="shop" hidden><div class="in">
+        <h1>Nákup</h1>
+        <form class="add" id="addf"><input id="addi" aria-label="Přidat do nákupu" placeholder="Připsat něco dalšího" maxlength="60" autocomplete="off" enterkeyhint="done"><button class="sec">Přidat</button></form>
+        <div id="list" aria-live="polite"></div>
+      </div></main>
+      <main class="view" id="clean" hidden><div class="in">
+        <h1>Mytí koše</h1>
+        <p class="lead">Keramickému povrchu nejvíc ublíží škrábání. Stačí teplá voda, trocha saponátu a měkká houbička.</p>
+        <ol class="how">
+          <li><b>Vypni, odpoj a vytáhni koš</b><span>Nech ho úplně vychladnout. Horký koš nedávej pod studenou vodu.</span></li>
+          <li><b>Slij tuk</b><span>Do nádoby, ne do dřezu. Horký rošt může při naklonění vypadnout.</span></li>
+          <li><b>Namoč koš i rošt</b><span>Na 10 až 15 minut do teplé vody se saponátem.</span></li>
+          <li><b>Umyj je měkkou houbičkou</b><span>Netlač. Když něco drží, namoč to znovu.</span></li>
+          <li><b>Osuš je a vrať zpátky</b><span>Rošt vkládej šikmo a zkontroluj, že má všechny čtyři silikonové zarážky.</span></li>
+        </ol>
+        <section><h2>Co koš snese</h2>
+          <div class="yn"><div><h3>Ano</h3><ul><li>Měkká houbička</li><li>Běžný saponát</li><li>Jedlá soda s vodou</li><li>Silikonové a dřevěné náčiní</li></ul></div>
+          <div><h3>Ne</h3><ul><li>Drátěnka a drsná strana houbičky</li><li>Písek a prášky na nádobí</li><li>Sprej na trouby a savo</li><li>Kovové kleště, vidlička a nůž</li></ul></div></div></section>
+        <section>
+          <details><summary>Připečená mastnota</summary><p>Smíchej 30 g jedlé sody a 15 ml vody na pastu. Nanes ji houbičkou, nech 15 minut působit, opláchni a umyj saponátem.</p></details>
+          <details><summary>Může do myčky?</summary><p>Podle návodu ano, koš i rošt. Ruční mytí je ale k povrchu šetrnější, tak si myčku nech na výjimky.</p></details>
+          <details><summary>Vnitřek a topná spirála</summary><p>Jen odpojenou a vychladlou fritézu. Vytři ji lehce navlhčenou měkkou houbičkou a nech úplně oschnout. Tělo fritézy nikdy neponořuj do vody.</p></details>
+          <details><summary>Jak si mytí ušetřit</summary><p>Dno koše můžeš vyložit alobalem, rošt ale nech volný. Papír nikdy nedávej dovnitř bez jídla navrchu, ventilátor by ho mohl přitáhnout ke spirále.</p></details>
+          <details><summary>Když se z ní kouří</summary><p>Bílý kouř bývá z tuku, pomůže slít ho a koš umýt. U tmavého kouře fritézu hned odpoj, počkej, až kouř přestane, a teprve potom vytáhni koš.</p></details>
+        </section>
+        <div class="src"><small>Podle návodu Cosori k TurboBlaze. Rady k ručnímu mytí, namáčení a studené vodě jsou obecné doporučení pro nepřilnavé povrchy.</small></div>
+      </div></main>
+      <nav id="tabs" aria-label="Hlavní">
+        <button data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M4 11h16M10 15h4M9 7h6"/></svg>Vařit</button>
+        <button data-tab="recipes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg>Recepty</button>
+        <button data-tab="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.500 10.500h-13zM8.500 9l2-5M15.500 9l-2-5M10 13v3M14 13v3"/></svg>Nákup<i id="bdg" hidden></i></button>
+        <button data-tab="clean"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c3.500 4 6 7 6 10.500a6 6 0 0 1-12 0c0-3.500 2.500-6.500 6-10.500zM9.500 14.500a2.500 2.500 0 0 0 2.500 2.500"/></svg>Mytí</button>
+      </nav>
+    </div>
     <div class="view" id="sheet" role="dialog" aria-label="Postup" inert>
       <div id="grab"><button id="close">Zavřít</button><span id="cnt"></span></div>
       <div id="body"></div>
@@ -150,6 +218,7 @@ ol .m{font-weight:700}
 </div>
 <script src="data.js"></script>
 <script src="logic.js"></script>
+<script src="recipes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
