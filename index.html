@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Fritéza TurboBlaze</title>
+<meta name="claude:search" content="Kuchyňský pomocník pro horkovzdušnou fritézu Cosori TurboBlaze 6 l. Napíšeš, co chceš vařit, a ukáže krok za krokem, které tlačítko ťuknout, jakou teplotu a čas nastavit. Černý panel fritézy nahoře, postup pod ním. Air fryer cooking times, recipe helper.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fritéza">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);--dim:light-dark(#636366,#aeaeb2);
+  --fill:light-dark(#f0f0f2,#2c2c2e);--line:light-dark(#dcdce0,#3a3a3c);
+  --hot:#ff7a1a;--hotink:light-dark(#b84a00,#ff9a4d);--bar:light-dark(rgba(255,255,255,.78),rgba(28,28,30,.78))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#000;color:var(--ink);font:1.0625rem/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:active{opacity:.6}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1{font-size:2.125rem;line-height:1.08;letter-spacing:-.022em;font-weight:700}
+h2{font-size:1.375rem;line-height:1.2;letter-spacing:-.015em;font-weight:700}
+small{font-size:.875rem;line-height:1.4;color:var(--dim)}
+
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+#panel{background:#000;color:#fff;padding:max(10px,env(safe-area-inset-top)) 12px 14px}
+#panel svg{display:block;width:100%;max-width:440px;margin:auto;user-select:none;-webkit-user-select:none}
+#panel text{font:600 10.5px -apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;fill:#d1d1d6;letter-spacing:.02em}
+.b{cursor:default}.b .hit{fill:transparent}.b path{stroke:#d1d1d6;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.b.on .hit{fill:var(--hot)}.b.on text{fill:#000;font-weight:800}.b.on path{stroke:#000}.b.on .solid{fill:#000}
+.b.tap{cursor:pointer}.b.tap .halo{animation:halo 1.6s ease-out infinite}
+.halo{fill:none;stroke:var(--hot);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+@keyframes halo{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.22)}}
+.solid{fill:#d1d1d6}
+.off{fill:#2a2a2c}.lit{fill:#fff}.u{fill:#48484a!important}.u.y{fill:#fff!important}
+
+#stage{position:relative;overflow:hidden;background:var(--bg);border-radius:26px 26px 0 0}
+.view{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--bg)}
+.in{max-width:600px;margin:auto;padding:24px 20px calc(40px + env(safe-area-inset-bottom))}
+
+.ask{position:relative;margin-top:16px;background:var(--fill);border-radius:20px;padding:14px 16px 12px}
+textarea{display:block;width:100%;min-height:62px;border:0;background:none;resize:none;outline:0;padding:0;font-size:1.25rem;line-height:1.35;letter-spacing:-.01em}
+textarea::placeholder{color:var(--dim);opacity:1}
+textarea:focus-visible{outline:0}
+.ask:focus-within{box-shadow:0 0 0 2px var(--hot)}
+.got{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.got span{background:var(--bg);border-radius:10px;padding:5px 10px;font-size:.9375rem;font-weight:600}
+.got .no{background:none;color:var(--dim);font-weight:400;padding-inline:2px}
+.go{display:block;width:100%;min-height:54px;border-radius:16px;background:var(--hot);color:#000;font-weight:700;font-size:1.125rem;letter-spacing:-.01em;transition:transform .1s ease-out}
+.go:active{transform:scale(.97);opacity:1}
+.ask+.go{margin-top:12px}.go[disabled]{background:var(--fill);color:var(--dim);cursor:default}
+section{margin-top:34px}
+.row{display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line)}
+.row b{flex:1;font-weight:500}.row span{color:var(--dim);font-size:.9375rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row:last-child{border:0}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -20px 6px;padding:2px 20px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border-radius:14px;background:var(--fill);font-weight:600;font-size:.9375rem}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;margin-top:14px}
+.stp{display:flex;align-items:center;background:var(--fill);border-radius:14px}
+.stp button{width:46px;height:44px;font-size:1.5rem;line-height:1}
+.stp output{min-width:62px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.plain{color:var(--hotink);font-weight:600;min-height:44px}
+details{border-top:1px solid var(--line);padding:4px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{min-height:46px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px}
+details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details p{color:var(--dim);padding-bottom:12px}details .go{margin:4px 0 14px}
+
+#sheet{will-change:transform;visibility:hidden;border-radius:26px 26px 0 0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+#grab{touch-action:none;cursor:grab;padding:8px 20px 6px;display:flex;align-items:center;justify-content:space-between;position:relative}
+#grab::before{content:"";position:absolute;left:50%;top:8px;width:38px;height:5px;border-radius:3px;background:var(--line);transform:translateX(-50%)}
+#grab button{min-height:44px;font-weight:600;color:var(--hotink)}
+#body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#body .in{padding-top:6px;padding-bottom:24px}
+#foot{padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--bar);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);display:flex;gap:10px;width:100%;max-width:600px;margin:auto}
+#foot .go{flex:1}#foot .back{width:54px;min-height:54px;border-radius:16px;background:var(--fill);flex:none;font-size:1.375rem}
+#clock{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--fill);border-radius:18px;padding:14px 18px;margin-top:22px}
+#clock b{font-size:2.5rem;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#clock.done{background:var(--hot);color:#000}#clock.done small{color:#000}
+.key{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;margin:18px 0 4px}
+.key b{display:block;font-size:1.625rem;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gt{margin:26px 0 0;font-size:1.0625rem;font-weight:700}
+ol{list-style:none;margin:6px 0 0;padding:0}
+ol button{display:block;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}
+ol li:last-child button{border:0}
+ol .m{font-weight:700}
+.now{font-size:2rem;line-height:1.1;letter-spacing:-.022em;font-weight:700;text-wrap:balance}
+.why{margin-top:12px}.why p+p{margin-top:8px}
+.nxt{margin-top:26px;color:var(--dim)}
+.opt{margin-top:18px}
+.opt .chips{margin-top:8px}
+.sw{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;text-align:left}
+.sw i{flex:none;width:51px;height:31px;border-radius:16px;background:var(--line);position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.3,.9,.4,1)}
+.sw[aria-checked=true] i{background:var(--hot)}.sw[aria-checked=true] i::after{transform:translateX(20px)}
+.src{margin-top:22px}.src small{display:block;margin-top:4px}
+@media(max-height:700px){#panel svg{max-width:330px}.now{font-size:1.75rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.b.tap .halo{opacity:.9}}
+@media(prefers-reduced-transparency:reduce){#foot{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="panel" aria-label="Panel fritézy"></header>
+  <div id="stage">
+    <main class="view" id="home"><div class="in">
+      <h1>Co dneska bude?</h1>
+      <div class="ask">
+        <textarea id="q" rows="2" maxlength="200" aria-label="Co chceš vařit" placeholder="Brambory a kuře naložené v jogurtu" enterkeyhint="go" autocomplete="off" autocapitalize="sentences"></textarea>
+        <div class="got" id="got" aria-live="polite"></div>
+      </div>
+      <button class="go" id="go" disabled>Ukázat postup</button>
+      <section id="recent"></section>
+      <section>
+        <h2>Vybrat ze seznamu</h2>
+        <div class="chips" id="cats"></div>
+        <div id="cat"></div>
+      </section>
+      <section>
+        <details id="oven"><summary>Přepočítat recept z trouby</summary>
+          <p>Zadej teplotu a čas z receptu na troubu.</p>
+          <div class="pair"><span>Teplota</span><div class="stp" id="ovC"></div><span>Čas</span><div class="stp" id="ovM"></div></div>
+          <button class="go" id="ovGo" style="margin-top:14px">Ukázat postup</button>
+        </details>
+        <details id="inst"><summary>Dát aplikaci na plochu telefonu</summary>
+          <button class="go" id="instGo" hidden>Nainstalovat</button>
+          <p>iPhone: otevři stránku v Safari, ťukni na Sdílet a vyber Přidat na plochu.</p>
+          <p>Android: v Chrome otevři nabídku se třemi tečkami a vyber Přidat na plochu.</p>
+        </details>
+      </section>
+    </div></main>
+    <div class="view" id="sheet" role="dialog" aria-label="Postup" inert>
+      <div id="grab"><button id="close">Zavřít</button><span id="cnt"></span></div>
+      <div id="body"></div>
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
