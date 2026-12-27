@@ -106,7 +106,7 @@ function goTab(t) {
 }
 function drawRecs() {
   $('chefs').innerHTML = [['', 'Všechno'], ...Object.entries(CHEFS).map(([k, c]) => [k, c.n])].map(([k, n]) => `<button data-k="${k}" aria-pressed="${k === chef}">${n}</button>`).join('');
-  $('recs').innerHTML = [6, 7, 0, 1, 2, 3, 4, 5].map(i => { const g = RG[i], a = REC.filter(r => r.g === i && (!chef || r.c === chef)); return a.length ? `<h2 style="margin-top:26px">${g}</h2>${i === 6 ? '<small>Pár surovin, všechno se peče ve fritéze. Hodnoty jsou na porci.</small>' : ''}${a.map(recRow).join('')}` : ''; }).join('');
+  $('recs').innerHTML = [6, 8, 7, 0, 1, 2, 3, 4, 5].map(i => { const g = RG[i], a = REC.filter(r => r.g === i && (!chef || r.c === chef)); return a.length ? `<h2 style="margin-top:26px">${g}</h2>${i === 6 ? '<small>Pár surovin, všechno se peče ve fritéze. Hodnoty jsou na porci.</small>' : ''}${a.map(recRow).join('')}` : ''; }).join('');
 }
 
 /* ---------- nákup ---------- */

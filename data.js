@@ -92,6 +92,7 @@ const RAW = [
   ['hrmraz', 'hranolky', 'Mražené', 'Mražené hranolky', 'hranolky', 4, 'FROZEN', 200, 14, 18, 's', 0, 4, 'I', 'mrazen\\w* hranol\\w*', 'Dávej je zmrazené a bez oleje.', { frz: 1 }],
   ['batkousky', 'bataty', 'Hranolky', 'Batátové hranolky', 'batáty', 4, 'AIRFRY', 200, 11, 13, 's', 0, 4, 'T', '(batat\\w*) hranol\\w*|hranol\\w* z batat\\w*', 'Hranolky silné necelý centimetr, lžíce oleje.', {}],
   ['batcele', 'bataty', 'Celé', 'Celé batáty', 'batáty', 4, 'AIRFRY', 195, 45, 60, '', 0, 4, 'I', 'cel\\w* batat\\w*', 'Propíchej vidličkou.', { solo: 1 }],
+  ['chipsy', '', '', 'Domácí brambůrky', 'brambůrky', 4, 'AIRFRY', 170, 16, 20, 's', 0, 2, 'O', '(domac\\w* )?(bramburk\\w*|chips\\w*|lupink\\w*)', 'Plátky 2 mm namoč na 20 minut do vody, důkladně osuš a přidej lžíci oleje. Protřepej je víckrát.', {}],
   ['krokety', '', '', 'Mražené krokety', 'krokety', 4, 'FROZEN', 205, 8, 10, 's', 0, 4, 'T', '(mrazen\\w* )?kroket\\w*', 'Dávej je zmrazené.', { frz: 1 }],
   ['bramborak', '', '', 'Bramboráky', 'bramboráky', 4, 'AIRFRY', 200, 12, 16, 'f', 0, 2, 'O', 'brambora[kc]\\w*', 'Tenké placky na děrovaném pečicím papíru, povrch postříkej olejem.', {}],
   ['gnocchi', '', '', 'Křupavé gnocchi', 'gnocchi', 4, 'AIRFRY', 200, 10, 12, 's', 0, 3, 'O', 'gnoc\\w*|nok(y|ama|u)', 'Nevař je. Promíchej se lžící oleje.', {}],
